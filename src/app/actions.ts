@@ -52,7 +52,7 @@ export async function getNewsSummaryAction(
     
     const articleTitles = articles.map((article) => article.title);
 
-    const { summary, sentiment, sentimentJustification } = await summarizeNewsArticles({
+    const { summary } = await summarizeNewsArticles({
       tickerSymbol: validatedTicker,
       articleTitles: articleTitles.length > 0 ? articleTitles : undefined,
     });
@@ -68,8 +68,6 @@ export async function getNewsSummaryAction(
 
     return {
       summary,
-      sentiment,
-      sentimentJustification,
       timestamp,
       input: validatedTicker,
     };
