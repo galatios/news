@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getNewsSummaryAction } from '@/app/actions';
 import type { ActionState, Article } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -66,7 +67,7 @@ function ArticleItem({ article }: { article: Article }) {
 }
 
 export default function TickerNewsBrief() {
-  const [state, formAction] = useFormState(getNewsSummaryAction, initialState);
+  const [state, formAction] = useActionState(getNewsSummaryAction, initialState);
   const formRef = useRef<HTMLFormElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
