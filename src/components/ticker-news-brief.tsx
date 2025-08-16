@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState, useEffect, useRef } from 'react';
+import { useFormStatus } from 'react-dom';
 import { getNewsSummaryAction } from '@/app/actions';
 import type { ActionState, Article } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -9,7 +10,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { AlertCircle, ExternalLink, Newspaper, Search, Bot } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 
 const initialState: ActionState = {};
@@ -66,7 +66,7 @@ function ArticleItem({ article }: { article: Article }) {
 }
 
 export default function TickerNewsBrief() {
-  const [state, formAction] = useFormState(getNewsSummaryAction, initialState);
+  const [state, formAction] = useActionState(getNewsSummaryAction, initialState);
   const formRef = useRef<HTMLFormElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
