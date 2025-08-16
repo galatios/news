@@ -49,16 +49,12 @@ export async function getNewsSummaryAction(
 
   try {
     const articles = await fetchNewsForTicker(validatedTicker);
-
-    if (!articles || articles.length === 0) {
-      return { error: `No news articles found for ${validatedTicker}.`, input: validatedTicker };
-    }
     
     const articleTitles = articles.map((article) => article.title);
 
     const { summary } = await summarizeNewsArticles({
       tickerSymbol: validatedTicker,
-      articleTitles,
+      articleTitles: articleTitles.length > 0 ? articleTitles : undefined,
     });
     
     const timestamp = new Date().toLocaleString('en-US', {
