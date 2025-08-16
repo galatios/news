@@ -9,14 +9,14 @@ const parser = new Parser();
 
 async function fetchNewsForTicker(ticker: string): Promise<Article[]> {
   try {
-    const feed = await parser.parseURL(`https://finviz.com/rss_news_for_trader.ashx?t=${ticker}`);
+    const feed = await parser.parseURL(`https://feeds.finance.yahoo.com/rss/2.0/headline?s=${ticker}&region=US&lang=en-US`);
     if (!feed.items || feed.items.length === 0) {
       return [];
     }
     return feed.items.slice(0, 10).map((item) => ({
       title: item.title ?? 'No title',
       link: item.link ?? '#',
-      publisher: new URL(item.link!).hostname.replace('www.', ''),
+      publisher: item.creator ?? 'Yahoo Finance',
       thumbnailUrl: 'https://placehold.co/400x225.png', // RSS feeds don't typically have thumbnails
     }));
   } catch (error) {
@@ -27,7 +27,7 @@ async function fetchNewsForTicker(ticker: string): Promise<Article[]> {
 }
 
 const tickerSchema = z.object({
-  ticker: z.string().min(1, 'Ticker symbol is required.').max(5, 'Ticker must be 5 characters or less.').regex(/^[a-zA-Z]+$/, 'Ticker must only contain letters.'),
+  ticker: z.string().min(1, 'Ticker symbol is required.').max(10, 'Ticker must be 10 characters or less.').regex(/^[a-zA-Z.-^]+$/, 'Ticker must only contain valid characters.'),
 });
 
 export async function getNewsSummaryAction(
