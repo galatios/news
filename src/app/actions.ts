@@ -1,13 +1,13 @@
 'use server';
 
 import { summarizeNewsArticles } from '@/ai/flows/summarize-news-articles';
-import type { ActionState, Article } from '@/lib/types';
+import type { ActionState } from '@/lib/types';
 import { z } from 'zod';
 import Parser from 'rss-parser';
 
 const parser = new Parser();
 
-async function fetchNewsForTicker(ticker: string): Promise<Article[]> {
+async function fetchNewsForTicker(ticker: string) {
   try {
     const feed = await parser.parseURL(`https://feeds.finance.yahoo.com/rss/2.0/headline?s=${ticker}&region=US&lang=en-US`);
     if (!feed.items || feed.items.length === 0) {
@@ -52,7 +52,7 @@ export async function getNewsSummaryAction(
     
     const articleTitles = articles.map((article) => article.title);
 
-    const { summary } = await summarizeNewsArticles({
+    const { summary, sentiment, sentimentJustification } = await summarizeNewsArticles({
       tickerSymbol: validatedTicker,
       articleTitles: articleTitles.length > 0 ? articleTitles : undefined,
     });
@@ -68,7 +68,8 @@ export async function getNewsSummaryAction(
 
     return {
       summary,
-      articles,
+      sentiment,
+      sentimentJustification,
       timestamp,
       input: validatedTicker,
     };

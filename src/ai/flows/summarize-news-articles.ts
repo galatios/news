@@ -19,6 +19,8 @@ export type SummarizeNewsArticlesInput = z.infer<typeof SummarizeNewsArticlesInp
 
 const SummarizeNewsArticlesOutputSchema = z.object({
   summary: z.string().describe('A summary of the key themes and developments from the news article titles, or a company overview if no articles are provided.'),
+  sentiment: z.enum(['positive', 'negative', 'neutral']).describe('The overall sentiment of the news articles.'),
+  sentimentJustification: z.string().describe('A brief justification for the sentiment analysis.'),
 });
 export type SummarizeNewsArticlesOutput = z.infer<typeof SummarizeNewsArticlesOutputSchema>;
 
@@ -30,10 +32,12 @@ const summarizeNewsArticlesPrompt = ai.definePrompt({
   name: 'summarizeNewsArticlesPrompt',
   input: {schema: SummarizeNewsArticlesInputSchema},
   output: {schema: SummarizeNewsArticlesOutputSchema},
-  prompt: `You are an AI assistant that summarizes news article titles for a given stock ticker symbol.
+  prompt: `You are an AI assistant that summarizes news article titles for a given stock ticker symbol and analyzes their sentiment.
   Your goal is to identify key themes and developments based on the titles provided. Provide a concise summary that captures the main points.
   
-  If no article titles are provided, instead provide a brief one-paragraph summary of what the company does.
+  Analyze the sentiment of the articles and classify it as 'positive', 'negative', or 'neutral'. Provide a brief justification for your sentiment analysis.
+
+  If no article titles are provided, instead provide a brief one-paragraph summary of what the company does, and set the sentiment to 'neutral' with a justification indicating no articles were provided.
 
   Ticker Symbol: {{{tickerSymbol}}}
   

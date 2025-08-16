@@ -11,4 +11,6 @@ export interface ActionState {
   timestamp?: string;
   error?: string;
   input?: string;
+  sentiment?: 'positive' | 'negative' | 'neutral';
+  sentimentJustification?: string;
 }
